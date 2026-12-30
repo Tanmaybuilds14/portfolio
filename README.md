@@ -71,6 +71,21 @@ src/
 - **Palette** — `.dark` block in `src/index.css` (the `dark` class lives on `<html>`).
 - **Backdrop image** — `public/backdrop.webp` + `backdrop-mobile.webp`.
 
+## Navigation
+
+* **⌘K / Ctrl+K** (or `/`) opens a command palette: every section, every case study and a few
+  actions. ↑/↓ moves, ↵ opens, esc closes. Typing in a field never triggers it.
+* **Case studies are links.** Opening one writes `#/project/<slug>` to the URL, so a case study can
+  be shared or bookmarked. Browser Back closes it, ← and → move between case studies, and the
+  header has a copy-link button. Moving between case studies *replaces* the history entry, so a
+  long browse does not fill the back stack. An unknown slug renders a 404 panel, not a blank dialog.
+* Slugs are part of the URL: renaming a project in Portfolio Studio breaks its old links.
+* The navbar marks the section in view and draws a reading-progress rule under the header.
+* New files: `src/lib/router.ts` (hash router + history ownership), `src/lib/navigation.ts`
+  (section list, modifier key), `src/lib/search.ts` (fuzzy match), `src/components/CommandPalette.tsx`,
+  `src/components/Reveal.tsx`, `src/hooks/useScrollSpy.ts`.
+* All of it — palette, reveals, smooth scrolling — is disabled under `prefers-reduced-motion: reduce`.
+
 ## Development
 
 ```bash

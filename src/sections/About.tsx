@@ -1,5 +1,6 @@
 import { skillGroups, principles } from "../data/portfolio";
 import { useContent } from "../content/ContentContext";
+import { Reveal } from "../components/Reveal";
 
 export function About() {
   const { content } = useContent();
@@ -22,11 +23,11 @@ export function About() {
         </div>
 
         <div className="mt-16 grid gap-8 border-t border-line pt-8 md:grid-cols-3">
-          {principles.map((principle) => (
-            <div key={principle.title}>
+          {principles.map((principle, index) => (
+            <Reveal key={principle.title} delay={index * 80}>
               <h3 className="text-[1.05rem] font-medium tracking-[-0.025em]">{principle.title}</h3>
               <p className="mt-3 text-[0.84rem] leading-[1.75] text-muted">{principle.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -73,7 +74,7 @@ export function Experience() {
         <div className="lg:col-span-8">
           <div className="border-b border-line">
             {content.experience.map((role) => (
-              <article key={role.id} className="border-t border-line py-9">
+              <Reveal as="article" key={role.id} className="border-t border-line py-9">
                 <div className="grid gap-3 sm:grid-cols-[130px_1fr] sm:gap-6">
                   <p className="text-[0.78rem] leading-relaxed text-muted">{role.period}</p>
                   <div>
@@ -170,7 +171,7 @@ export function Experience() {
                     </div>
                   ))}
                 </div>
-              </article>
+              </Reveal>
             ))}
 
             <article className="grid gap-2 border-t border-line py-8 sm:grid-cols-[130px_1fr] sm:gap-6">

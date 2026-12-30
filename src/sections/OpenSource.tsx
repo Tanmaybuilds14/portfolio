@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useContent } from "../content/ContentContext";
 import type { ContributionStatus } from "../content/types";
+import { Reveal } from "../components/Reveal";
 
 const statusLabels: Record<ContributionStatus, string> = {
   merged: "Merged",
@@ -55,39 +56,40 @@ export function OpenSource() {
           <span className="col-span-2">Status</span>
         </div>
 
-        {content.contributions.map((contribution) => (
-          <a
-            key={contribution.id}
-            href={contribution.url}
-            target="_blank"
-            rel="noreferrer"
-            className="group grid gap-2 border-b border-line py-6 transition-colors hover:bg-surface md:grid-cols-12 md:items-baseline md:gap-4 md:py-5"
-          >
-            <div className="md:col-span-3">
-              <span className="font-mono text-[0.74rem] break-all">{contribution.repo}</span>
-            </div>
-            <div className="md:col-span-5">
-              <p className="text-[0.9rem] leading-snug font-medium tracking-[-0.015em] underline-offset-4 group-hover:underline">
-                {contribution.title}
-              </p>
-            </div>
-            <p className="text-[0.76rem] text-muted md:col-span-2">{formatDate(contribution.date)}</p>
-            <div className="flex items-center justify-between gap-4 md:col-span-2">
-              <span
-                className={[
-                  "text-[0.76rem]",
-                  contribution.status === "merged"
-                    ? "status-merged"
-                    : contribution.status === "open"
-                      ? "status-open"
-                      : "text-muted",
-                ].join(" ")}
-              >
-                {statusLabels[contribution.status]}
-              </span>
-              <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-            </div>
-          </a>
+        {content.contributions.map((contribution, index) => (
+          <Reveal key={contribution.id} delay={Math.min(index * 60, 180)}>
+            <a
+              href={contribution.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid gap-2 border-b border-line py-6 transition-colors hover:bg-surface md:grid-cols-12 md:items-baseline md:gap-4 md:py-5"
+            >
+              <div className="md:col-span-3">
+                <span className="font-mono text-[0.74rem] break-all">{contribution.repo}</span>
+              </div>
+              <div className="md:col-span-5">
+                <p className="text-[0.9rem] leading-snug font-medium tracking-[-0.015em] underline-offset-4 group-hover:underline">
+                  {contribution.title}
+                </p>
+              </div>
+              <p className="text-[0.76rem] text-muted md:col-span-2">{formatDate(contribution.date)}</p>
+              <div className="flex items-center justify-between gap-4 md:col-span-2">
+                <span
+                  className={[
+                    "text-[0.76rem]",
+                    contribution.status === "merged"
+                      ? "status-merged"
+                      : contribution.status === "open"
+                        ? "status-open"
+                        : "text-muted",
+                  ].join(" ")}
+                >
+                  {statusLabels[contribution.status]}
+                </span>
+                <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              </div>
+            </a>
+          </Reveal>
         ))}
         {content.contributions.length === 0 ? (
           <p className="py-8 text-sm text-muted">
