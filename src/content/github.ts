@@ -110,6 +110,11 @@ async function github<T>(path: string, token: string, init?: RequestInit): Promi
     } catch {
       // Keep the status-based message.
     }
+    if (response.status === 403 && message.toLowerCase().includes("personal access token")) {
+      throw new Error(
+        "GitHub rejected this token (403: Resource not accessible by personal access token). Make sure the fine-grained PAT is granted access to this repository with Repository permissions → Contents: Read and write (or use a classic token with the repo scope).",
+      );
+    }
     throw new Error(message);
   }
   return (await response.json()) as T;
