@@ -83,13 +83,19 @@ export function ProjectMedia({
   const image = project.screenshots[0];
 
   return (
-    <div className={cn("aspect-[16/10] overflow-hidden border border-line bg-surface", className)}>
+    <div
+      className={cn(
+        "overflow-hidden border border-line bg-surface",
+        !image && "aspect-[16/10]",
+        className,
+      )}
+    >
       {image ? (
         <img
           src={image}
           alt={`${project.title} screenshot`}
           loading="lazy"
-          className="h-full w-full object-cover object-top"
+          className="block h-auto max-h-[520px] w-full object-contain"
         />
       ) : project.visual === "relay" ? (
         <RelayDiagram />

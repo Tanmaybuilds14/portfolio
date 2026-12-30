@@ -175,14 +175,14 @@ function ProjectDialog({ project, missingSlug, projects, onClose }: DialogProps)
 
             <div className="mt-8">
               {project.screenshots.length > 0 ? (
-                <div className={project.screenshots.length > 1 ? "grid gap-4 sm:grid-cols-2" : ""}>
+                <div className={project.screenshots.length > 1 ? "grid items-start gap-4 sm:grid-cols-2" : ""}>
                   {project.screenshots.map((screenshot, screenshotIndex) => (
                     <img
                       key={`${screenshot.slice(0, 40)}-${screenshotIndex}`}
                       src={screenshot}
                       alt={`${project.title} screenshot ${screenshotIndex + 1}`}
                       className={[
-                        "w-full border border-line object-cover object-top",
+                        "block h-auto max-h-[75vh] w-full border border-line bg-surface object-contain",
                         screenshotIndex === 0 && project.screenshots.length > 1 ? "sm:col-span-2" : "",
                       ].join(" ")}
                     />
@@ -380,7 +380,7 @@ export function Work() {
             as="article"
             key={project.id}
             delay={Math.min(index * 70, 140)}
-            className="grid gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-10 lg:py-14"
+            className="grid items-start gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-10 lg:py-14"
           >
             <div className={index % 2 === 1 ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"}>
               <p className="flex items-center gap-3 text-[0.78rem] text-muted">

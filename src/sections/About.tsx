@@ -146,11 +146,11 @@ export function Experience() {
                               src={project.screenshots[0]}
                               alt={`${project.title} interface`}
                               loading="lazy"
-                              className="aspect-[16/9] w-full object-cover object-top"
+                              className="block h-auto max-h-[560px] w-full object-contain"
                             />
                           </figure>
                           {project.screenshots.length > 1 ? (
-                            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                            <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
                               {project.screenshots.slice(1).map((screenshot, index) => (
                                 <figure
                                   key={`${screenshot.slice(0, 48)}-${index}`}
@@ -160,7 +160,7 @@ export function Experience() {
                                     src={screenshot}
                                     alt={`${project.title} screenshot ${index + 2}`}
                                     loading="lazy"
-                                    className="aspect-[16/10] w-full object-cover object-top"
+                                    className="block h-auto max-h-[420px] w-full object-contain"
                                   />
                                 </figure>
                               ))}
