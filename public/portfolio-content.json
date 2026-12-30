@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T08:00:07.625Z",
+  "updatedAt": "2026-12-30T14:01:37.825Z",
   "access": {
-    "salt": "5714a72049d97d731195d97af26e9cdb",
-    "hash": "cbc4bf2eafcdbfeb0257c9723bb25710f7a0a74c69a3f9e62b0d620fc6da4601",
+    "salt": "a64c094acb17b3b0a231844a20807c93",
+    "hash": "ed24fb8dd726dde44dc5a11e684aa2cc0a2e3e3b82beb3a6e314335418129fa1",
     "iterations": 210000
   },
   "site": {
     "name": "Tanmay Sarve",
     "role": "Full-stack developer",
     "focus": "Backend & systems",
-    "location": "nagpur , India",
+    "location": "Pune, India",
     "timeZone": "Asia/Kolkata",
     "email": "sarvetanmay276@gmail.com",
     "availability": "Open to internships & full-time roles",
@@ -173,7 +173,9 @@
       "featured": true,
       "visual": "inkwell",
       "screenshots": [
-        "./uploads/portfolio-b4ca9d005f8b3d0a.webp"
+        "./uploads/portfolio-b4ca9d005f8b3d0a.webp",
+        "./uploads/portfolio-fbd80e69e251aaf3.webp",
+        "./uploads/portfolio-332430eb28d4a2df.webp"
       ],
       "accent": "#1d46b8"
     }
@@ -210,7 +212,9 @@
             "Vitest"
           ],
           "screenshots": [
-            "./uploads/portfolio-66766a096142f899.webp"
+            "./uploads/portfolio-77836b52daff83a7.webp",
+            "./uploads/portfolio-41e0bdf8da83b925.webp",
+            "./uploads/portfolio-f1c4f759438b4297.webp"
           ],
           "stats": [
             {
@@ -252,7 +256,8 @@
           ],
           "screenshots": [
             "./uploads/portfolio-82ae957e34e0535d.webp",
-            "./uploads/portfolio-f010b220e0bc8353.webp"
+            "./uploads/portfolio-f010b220e0bc8353.webp",
+            "./uploads/portfolio-0f196ebebb9cbd65.webp"
           ],
           "stats": [
             {
