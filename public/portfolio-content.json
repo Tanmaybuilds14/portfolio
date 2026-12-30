@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T08:00:07.625Z",
+  "access": {
+    "salt": "5714a72049d97d731195d97af26e9cdb",
+    "hash": "cbc4bf2eafcdbfeb0257c9723bb25710f7a0a74c69a3f9e62b0d620fc6da4601",
+    "iterations": 210000
+  },
+  "site": {
+    "name": "Tanmay Sarve",
+    "role": "Full-stack developer",
+    "focus": "Backend & systems",
+    "location": "nagpur , India",
+    "timeZone": "Asia/Kolkata",
+    "email": "sarvetanmay276@gmail.com",
+    "availability": "Open to internships & full-time roles",
+    "github": "https://github.com/Tanmaybuilds14",
+    "linkedin": "https://www.linkedin.com/in/tanmay-sarve-29a384391/",
+    "bio": "I build full-stack products end to end — React interfaces on the surface, Node, Postgres and Redis underneath. I care most about the parts that are easy to get wrong: state, failure and the seams between systems.",
+    "intro": "I'm a full-stack developer from Pune, finishing a BCA. I build the whole path from browser to database — and the queues, sockets and schemas in between. My favourite problems are the ones where a clean UI has to stay honest about a complicated backend."
+  },
+  "projects": [
+    {
+      "id": "relay",
+      "slug": "relay",
+      "title": "Relay",
+      "category": "Backend infrastructure",
+      "year": "2026",
+      "status": "In active development",
+      "tagline": "Webhooks that never quietly fail.",
+      "summary": "A webhook delivery platform with at-least-once delivery, HMAC-signed requests, jittered retries and a replayable ledger — built as a TypeScript monorepo for Cloudflare.",
+      "tags": [
+        "Next.js 16",
+        "TypeScript",
+        "BullMQ",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare"
+      ],
+      "stats": [
+        {
+          "value": "38ms",
+          "label": "p50 fan-out"
+        },
+        {
+          "value": "8×",
+          "label": "Jittered retries"
+        },
+        {
+          "value": "90d",
+          "label": "Replayable ledger"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "At-least-once fan-out",
+          "description": "An ingest API accepts an event, a queue-backed pipeline expands it to every subscribed endpoint, and each attempt is recorded before anything is acknowledged."
+        },
+        {
+          "title": "Failure is a first-class path",
+          "description": "Exponential backoff with full jitter, dead-letter queues, idempotent delivery keys and an SSRF guard. Endpoints can be replayed without re-sending the original event."
+        },
+        {
+          "title": "A ledger, not a black box",
+          "description": "Every request, response and retry is inspectable. Delivery metrics and endpoint health come from the same records the replay tooling uses."
+        },
+        {
+          "title": "One contract, many processes",
+          "description": "Web, API, relay, worker and receiver are separate deployables sharing typed database, queue and security packages — with schema-drift tests in CI."
+        }
+      ],
+      "stack": [
+        {
+          "layer": "Web & API",
+          "value": "Next.js 16; React 19; TypeScript"
+        },
+        {
+          "layer": "Pipeline",
+          "value": "BullMQ; Redis 7; Node workers"
+        },
+        {
+          "layer": "Data",
+          "value": "PostgreSQL 16; typed SQL packages"
+        },
+        {
+          "layer": "Platform",
+          "value": "Cloudflare Workers; OpenNext; Docker"
+        }
+      ],
+      "sourceUrl": "https://github.com/Tanmaybuilds14/Relay-",
+      "liveUrl": "",
+      "featured": true,
+      "visual": "relay",
+      "screenshots": [
+        "./uploads/portfolio-08bbd404be61e12f.webp",
+        "./uploads/portfolio-a782bb3e3c8f0ea6.webp"
+      ],
+      "accent": "#1d46b8"
+    },
+    {
+      "id": "inkwell",
+      "slug": "inkwell",
+      "title": "Inkwell",
+      "category": "Realtime & systems",
+      "year": "2026",
+      "status": "Source available",
+      "tagline": "Two people. One paragraph. Zero conflicts.",
+      "summary": "A self-hostable collaborative document platform. Yjs CRDTs merge every keystroke — with live presence, version history and permissions enforced on every WebSocket frame.",
+      "tags": [
+        "Next.js 16",
+        "Yjs",
+        "Tiptap",
+        "PostgreSQL",
+        "Redis",
+        "Prisma"
+      ],
+      "stats": [
+        {
+          "value": "<300ms",
+          "label": "Edit propagation"
+        },
+        {
+          "value": "4",
+          "label": "Server-enforced roles"
+        },
+        {
+          "value": "5 min",
+          "label": "Snapshot interval"
+        }
+      ],
+      "highlights": [
+        {
+          "title": "Conflict-free co-editing",
+          "description": "Documents are CRDTs, so two people typing into the same sentence at the same millisecond converge on every client. Edits fan out across sync instances over per-document Redis pub/sub."
+        },
+        {
+          "title": "Presence that reads like a person",
+          "description": "Stable per-author colours, named carets, remote selection bands and an honest connection pill — Live, Connecting, Reconnecting or Offline, with edits queued locally."
+        },
+        {
+          "title": "Permissions on every frame",
+          "description": "OWNER, EDITOR, COMMENTER and VIEWER are checked server-side on every HTTP request and every WebSocket frame. Share links use signed, revocable tokens — never raw document IDs."
+        },
+        {
+          "title": "History as a hot swap",
+          "description": "Snapshots run every five minutes while a document is edited. Restoring publishes the old state over Redis; every connected client updates without a reload, and the pre-restore state is saved first."
+        }
+      ],
+      "stack": [
+        {
+          "layer": "Framework",
+          "value": "Next.js 16; React 19; Tiptap 3"
+        },
+        {
+          "layer": "Realtime",
+          "value": "Yjs 13; y-websocket; y-protocols"
+        },
+        {
+          "layer": "Persistence",
+          "value": "PostgreSQL; Prisma 7; Redis 7"
+        },
+        {
+          "layer": "Platform",
+          "value": "Clerk; Inngest; Resend; Docker"
+        },
+        {
+          "layer": "Tested with",
+          "value": "Vitest; Playwright; Artillery"
+        }
+      ],
+      "sourceUrl": "https://github.com/Tanmaybuilds14/Inkwell",
+      "liveUrl": "https://inkwell-kohl-two.vercel.app",
+      "featured": true,
+      "visual": "inkwell",
+      "screenshots": [
+        "./uploads/portfolio-b4ca9d005f8b3d0a.webp"
+      ],
+      "accent": "#1d46b8"
+    }
+  ],
+  "experience": [
+    {
+      "id": "full-stack-intern-2026",
+      "role": "Full Stack Developer Intern",
+      "company": "Client & internal products",
+      "period": "Jul 2026 — Dec 2026",
+      "summary": "Built production business software across the full stack: data models, validated APIs, authenticated workflows, bilingual interfaces, document generation, testing and handover.",
+      "projects": [
+        {
+          "id": "shipbuilder",
+          "title": "Shipbuilder",
+          "context": "Vessel Management & Order Management System · client / production B2B application",
+          "period": "Jul 2026 — Dec 2026",
+          "repo": "ship_management/ship-manager",
+          "summary": "A bilingual English/Japanese order management, master-data and report-generation platform for a Japanese vessel management and shipping company. Built in a three-person team and handed over with as-built documentation in both languages.",
+          "bullets": [
+            "Delivered order entry, slab-based sales and payout pricing, 10+ master-data screens and 9+ PDF/CSV business documents.",
+            "Designed a config-driven resource layer so validated CRUD, logical delete and CSV bulk updates come from one definition per master.",
+            "Built serverless Chromium PDF generation with batch ZIP/merged-PDF output, carried totals and configurable CSV exports.",
+            "Maintained 285 Vitest tests and 31 versioned database migrations through handover; tracked all 67 client requirements in a delivery matrix."
+          ],
+          "stack": [
+            "Next.js 16",
+            "React 19",
+            "Supabase Postgres",
+            "Firebase Auth",
+            "TanStack Query",
+            "Zod",
+            "Puppeteer",
+            "Vitest"
+          ],
+          "screenshots": [
+            "./uploads/portfolio-66766a096142f899.webp"
+          ],
+          "stats": [
+            {
+              "value": "231",
+              "label": "Commits"
+            },
+            {
+              "value": "285",
+              "label": "Vitest tests"
+            },
+            {
+              "value": "31",
+              "label": "SQL migrations"
+            }
+          ]
+        },
+        {
+          "id": "sasugasu",
+          "title": "sasugasu",
+          "context": "Community Appreciation Point System · internal employee recognition product",
+          "period": "Dec 2026",
+          "repo": "point-transfer",
+          "summary": "An invitation-only employee recognition platform. Colleagues send thank-you messages, leaders approve them, and each approval awards 15 points toward community monthly and yearly goals. Replaced a legacy appreciation platform with a bilingual admin back office.",
+          "bullets": [
+            "Kept Supabase unreachable from the browser: all reads and writes pass through authenticated Next.js server code with deny-all RLS.",
+            "Moved daily limits, recipient rules, review and stale-message returns into atomic, locked Postgres functions using Asia/Tokyo boundaries.",
+            "Implemented invitation-only onboarding, revocable five-day sessions, audit histories, goal analytics and bilingual reporting exports.",
+            "Built an idempotent legacy CSV importer with dry-run validation and all-or-nothing commits; verified rules with PGlite and Playwright."
+          ],
+          "stack": [
+            "Next.js 16",
+            "React 19",
+            "TypeScript",
+            "Supabase",
+            "Firebase Auth",
+            "Resend",
+            "Zod",
+            "Playwright"
+          ],
+          "screenshots": [
+            "./uploads/portfolio-82ae957e34e0535d.webp",
+            "./uploads/portfolio-f010b220e0bc8353.webp"
+          ],
+          "stats": [
+            {
+              "value": "15",
+              "label": "Points per approval"
+            },
+            {
+              "value": "71",
+              "label": "Rule & database tests"
+            },
+            {
+              "value": "3",
+              "label": "Role levels"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "id": "stdlib-log1pmx",
+      "repo": "stdlib-js/stdlib",
+      "title": "fix: use series expansion in native log1pmx implementation",
+      "url": "https://github.com/stdlib-js/stdlib/pull/17431",
+      "status": "open",
+      "date": "2026-12-13",
+      "note": "Native math; needs review"
+    },
+    {
+      "id": "stdlib-variance",
+      "repo": "stdlib-js/stdlib",
+      "title": "fix: improve numerical stability of moving variance and stdev",
+      "url": "https://github.com/stdlib-js/stdlib/pull/17386",
+      "status": "open",
+      "date": "2026-12-11",
+      "note": "Statistics; needs review"
+    },
+    {
+      "id": "first-contributions",
+      "repo": "firstcontributions/first-contributions",
+      "title": "Add my name to contributors list",
+      "url": "https://github.com/firstcontributions/first-contributions/pull/115135",
+      "status": "merged",
+      "date": "2026-04-07",
+      "note": "First upstream pull request"
+    }
+  ],
+  "forks": [
+    {
+      "id": "fork-0",
+      "name": "stdlib",
+      "note": "Numerical computing for JavaScript",
+      "href": "https://github.com/Tanmaybuilds14/stdlib",
+      "language": "JavaScript"
+    },
+    {
+      "id": "fork-1",
+      "name": "Rocket.Chat",
+      "note": "Secure team messaging platform",
+      "href": "https://github.com/Tanmaybuilds14/Rocket.Chat",
+      "language": "TypeScript"
+    },
+    {
+      "id": "fork-2",
+      "name": "Zulip",
+      "note": "Threaded team chat, Python",
+      "href": "https://github.com/Tanmaybuilds14/zulip",
+      "language": "Python"
+    }
+  ],
+  "appearance": {
+    "background": "paper",
+    "backgroundImage": "",
+    "backgroundOpacity": 0.35
+  }
+}
