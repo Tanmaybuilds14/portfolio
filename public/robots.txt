@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# LLM-friendly site summary
+# https://tanmaysarve.vercel.app/llms.txt

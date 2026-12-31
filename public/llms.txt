@@ -1,0 +1,43 @@
+# Tanmay Sarve
+
+> Full-stack developer in Pune, India building React interfaces on top of Node.js, PostgreSQL, and Redis. Focused on backend infrastructure, realtime collaboration, state management, and failure-resilient systems.
+
+- Website: https://tanmaysarve.vercel.app/
+- Machine-readable content JSON: https://tanmaysarve.vercel.app/portfolio-content.json
+- GitHub: https://github.com/Tanmaybuilds14
+- LinkedIn: https://www.linkedin.com/in/tanmay-sarve-29a384391/
+- Email: mailto:sarvetanmay276@gmail.com
+
+## Overview
+
+Tanmay Sarve is a full-stack developer finishing a BCA in Pune, India. He builds end-to-end web products from browser to database — including queues, WebSockets, CRDTs, and relational schemas — and is open to internships and full-time roles.
+
+## Selected Work
+
+- [Relay](https://tanmaysarve.vercel.app/#/project/relay): Webhook delivery platform with at-least-once fan-out, HMAC-signed requests, jittered retries, dead-letter queues, SSRF guards, and a 90-day replayable delivery ledger. Built as a TypeScript monorepo with Next.js 16, React 19, BullMQ, Redis 7, PostgreSQL 16, Cloudflare Workers, OpenNext, and Docker.
+  - Source: https://github.com/Tanmaybuilds14/Relay-
+- [Inkwell](https://tanmaysarve.vercel.app/#/project/inkwell): Self-hostable realtime collaborative document platform built on Yjs CRDTs and Tiptap 3, with Redis pub/sub fan-out, live presence, 5-minute snapshot history, and server-enforced roles (`OWNER`, `EDITOR`, `COMMENTER`, `VIEWER`) on every HTTP request and WebSocket frame.
+  - Live: https://inkwell-kohl-two.vercel.app
+  - Source: https://github.com/Tanmaybuilds14/Inkwell
+
+## Open Source
+
+- [stdlib](https://github.com/Tanmaybuilds14/stdlib): Numerical computing for JavaScript
+- [Rocket.Chat](https://github.com/Tanmaybuilds14/Rocket.Chat): Secure team messaging platform
+- [Zulip](https://github.com/Tanmaybuilds14/zulip): Threaded team chat (Python)
+
+## Technical Stack
+
+- **Languages:** TypeScript, JavaScript, SQL, HTML, CSS
+- **Frontend:** React 19, Next.js 16, Tailwind CSS v4, Vite, Motion
+- **Backend:** Node.js, Express, REST APIs, WebSockets, BullMQ, Yjs
+- **Data & Infrastructure:** PostgreSQL, Prisma, MongoDB, Redis, Firebase, Docker
+- **Shipping & Testing:** Cloudflare, Vercel, Git, Vitest, Playwright, Figma
+
+## Site Sections
+
+- [Work](https://tanmaysarve.vercel.app/#work)
+- [Open Source](https://tanmaysarve.vercel.app/#open-source)
+- [About](https://tanmaysarve.vercel.app/#about)
+- [Experience](https://tanmaysarve.vercel.app/#experience)
+- [Contact](https://tanmaysarve.vercel.app/#contact)
